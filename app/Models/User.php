@@ -24,8 +24,6 @@ class User extends Authenticatable
         'password',
         'role',
         'profile_image',
-        'cin_image',
-        'is_verified',
     ];
 
     /**
@@ -65,13 +63,5 @@ class User extends Authenticatable
     public function isSeller()
     {
         return $this->role === 'seller';
-    }
-
-    /**
-     * Check if seller is verified (CIN uploaded and flagged).
-     */
-    public function isVerifiedSeller()
-    {
-        return $this->isSeller() && (bool) $this->is_verified;
     }
 }

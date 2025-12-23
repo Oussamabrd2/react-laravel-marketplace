@@ -31,7 +31,6 @@ class AuthController extends Controller
             'role' => $request->role ?? 'buyer',
         ];
 
-        // Handle profile image if provided during registration
         if ($request->hasFile('image')) {
             $path = $request->file('image')->store('profiles', 'public');
             $userData['profile_image'] = $path;

@@ -2,9 +2,6 @@ import { useEffect, useRef, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { chatAPI } from '../services/api';
 
-// Single chat page
-// Shows messages for a specific conversation and allows sending new messages
-
 const Chat = () => {
   const { id } = useParams();
   const conversationId = id;
@@ -41,10 +38,8 @@ const Chat = () => {
 
   useEffect(() => {
     fetchMessages();
-    // Optionally, we could poll for new messages every few seconds
     const interval = setInterval(fetchMessages, 7000);
     return () => clearInterval(interval);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [conversationId]);
 
   const handleSend = async (e) => {
@@ -57,7 +52,6 @@ const Chat = () => {
     try {
       await chatAPI.sendMessage({ conversation_id: conversationId, content });
       setContent('');
-      // Reload messages after sending
       fetchMessages();
     } catch (err) {
       console.error(err);

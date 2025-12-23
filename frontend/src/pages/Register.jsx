@@ -50,7 +50,6 @@ const Register = ({ onLogin }) => {
         image: formData.image,
       });
       onLogin(response.data.user, response.data.token);
-      // If seller, redirect to CIN upload to complete verification
       if (formData.role === 'seller') {
         navigate('/seller/cin');
       } else {

@@ -96,43 +96,4 @@ class ProfileController extends Controller
         return response()->json(['message' => 'No image uploaded'], 400);
     }
 
-    /**
-     * Upload CIN for seller verification.
-     * Stores CIN images under storage/app/public/cin
-     */
-    public function uploadCIN(Request $request)
-    {
-        $user = $request->user();
-
-        // Only sellers should upload CIN
-        if (!$user->isSeller()) {
-            return response()->json(['message' => 'Vous n\'êtes pas autorisé à télécharger un CIN'], 403);
-        }
-
-        $request->validate([
-            'cin' => 'required|image|mimes:jpeg,png,jpg|max:5120',
-        ]);
-
-        if ($request->hasFile('cin')) {
-            // Delete previous CIN if exists
-            if ($user->cin_image) {
-                Storage::disk('public')->delete($user->cin_image);
-            }
-
-            $path = $request->file('cin')->store('cin', 'public');
-            $user->cin_image = $path;
-
-            // Keep is_verified false until admin validates
-            $user->is_verified = false;
-            $user->save();
-
-            return response()->json([
-                'message' => 'CIN téléchargé avec succès. Votre compte vendeur sera activé après vérification.',
-                'url' => Storage::url($path),
-                'user' => $user->fresh(),
-            ]);
-        }
-
-        return response()->json(['message' => 'Aucun fichier CIN envoyé'], 400);
-    }
 }

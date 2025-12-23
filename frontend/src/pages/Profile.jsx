@@ -36,7 +36,6 @@ const Profile = ({ user: initialUser, onUserUpdate }) => {
         password_confirmation: '',
       });
 
-      // If seller, fetch their products
       if (userData.role === 'seller') {
         try {
           const productsResponse = await productsAPI.getMyProducts();
@@ -71,7 +70,6 @@ const Profile = ({ user: initialUser, onUserUpdate }) => {
       const updatedUser = res.data.user;
       setUser(updatedUser);
       setPreviewUrl(res.data.url || (updatedUser.profile_image ? `${import.meta.env.VITE_API_URL?.replace('/api', '') || 'http://localhost:8000'}/storage/${updatedUser.profile_image}` : ''));
-      // update parent and localStorage
       if (onUserUpdate) onUserUpdate(updatedUser);
       localStorage.setItem('user', JSON.stringify(updatedUser));
       setSelectedFile(null);
@@ -90,7 +88,6 @@ const Profile = ({ user: initialUser, onUserUpdate }) => {
       ...formData,
       [e.target.name]: e.target.value,
     });
-    // Clear messages when user starts typing
     setError('');
     setSuccess('');
   };
@@ -101,7 +98,6 @@ const Profile = ({ user: initialUser, onUserUpdate }) => {
     setSuccess('');
     setSaving(true);
 
-    // Validate password confirmation if password is provided
     if (formData.password && formData.password !== formData.password_confirmation) {
       setError('Les mots de passe ne correspondent pas');
       setSaving(false);
@@ -114,7 +110,6 @@ const Profile = ({ user: initialUser, onUserUpdate }) => {
         email: formData.email,
       };
 
-      // Only include password if provided
       if (formData.password) {
         updateData.password = formData.password;
         updateData.password_confirmation = formData.password_confirmation;
@@ -130,7 +125,6 @@ const Profile = ({ user: initialUser, onUserUpdate }) => {
         password_confirmation: '',
       });
       
-      // Update user in parent component and localStorage
       if (onUserUpdate) {
         onUserUpdate(updatedUser);
       }
@@ -161,7 +155,6 @@ const Profile = ({ user: initialUser, onUserUpdate }) => {
   return (
     <div className="container mt-5">
       <div className="row">
-        {/* Profile Form Section */}
         <div className="col-md-8">
           <div className="card">
             <div className="card-header">
@@ -290,7 +283,6 @@ const Profile = ({ user: initialUser, onUserUpdate }) => {
           </div>
         </div>
 
-        {/* User Info Sidebar */}
         <div className="col-md-4">
           <div className="card">
             <div className="card-header">
@@ -304,7 +296,6 @@ const Profile = ({ user: initialUser, onUserUpdate }) => {
             </div>
           </div>
 
-          {/* Seller's Products Section */}
           {user.role === 'seller' && (
             <div className="card mt-3">
               <div className="card-header">

@@ -56,11 +56,6 @@ const Navbar = ({ user, onLogout }) => {
                     <i className="bi bi-chat-dots-fill me-1" /> Conversations
                   </Link>
                 </li>
-                <li className="nav-item">
-                  <Link className="nav-link" to="/profile">
-                    <i className="bi bi-person-circle me-1" /> Profil
-                  </Link>
-                </li>
               </>
             )}
           </ul>

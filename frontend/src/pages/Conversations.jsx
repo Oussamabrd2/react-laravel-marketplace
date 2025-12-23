@@ -2,9 +2,6 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { chatAPI } from '../services/api';
 
-// Conversations list page
-// Shows all conversations for the authenticated user
-
 const Conversations = () => {
   const [conversations, setConversations] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -58,7 +55,6 @@ const Conversations = () => {
               {conversations.length === 0 ? (
                 <div className="p-4 text-center text-muted">
                   <p className="mb-1 fw-semibold">Aucune conversation pour l'instant</p>
-                  <p className="mb-0">Démarrez une conversation depuis une fiche produit pour commencer.</p>
                 </div>
               ) : (
                 <ul className="list-group list-group-flush">

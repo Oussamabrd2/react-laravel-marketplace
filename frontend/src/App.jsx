@@ -6,7 +6,6 @@ import Register from './pages/Register';
 import Dashboard from './pages/Dashboard';
 import SellerDashboard from './pages/SellerDashboard';
 import Profile from './pages/Profile';
-import SellerCIN from './pages/SellerCIN';
 import Conversations from './pages/Conversations';
 import Chat from './pages/Chat';
 import ProtectedRoute from './components/ProtectedRoute';
@@ -73,11 +72,7 @@ function App() {
         />
         <Route
           path="/seller/cin"
-          element={
-            <ProtectedRoute>
-              <SellerCIN user={user} onUserUpdate={handleUserUpdate} />
-            </ProtectedRoute>
-          }
+          element={<Navigate to="/seller" />}
         />
         <Route
           path="/profile"

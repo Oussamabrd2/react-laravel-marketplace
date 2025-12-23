@@ -57,7 +57,7 @@ class MessageController extends Controller
         $message = Message::create([
             'conversation_id' => $conversation->id,
             'sender_id' => $request->user()->id,
-            'content' => $request->content,
+            'content' => $request->input('content'),
         ]);
 
         return response()->json([

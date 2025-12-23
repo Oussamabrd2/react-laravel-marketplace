@@ -10,7 +10,6 @@ const api = axios.create({
   },
 });
 
-// Request interceptor to add token
 api.interceptors.request.use(
   (config) => {
     const token = localStorage.getItem('token');
@@ -24,23 +23,15 @@ api.interceptors.request.use(
   }
 );
 
-// Response interceptor to handle errors
 api.interceptors.response.use(
   (response) => response,
   (error) => {
-    if (error.response?.status === 401) {
-      localStorage.removeItem('token');
-      localStorage.removeItem('user');
-      window.location.href = '/login';
-    }
     return Promise.reject(error);
   }
 );
 
-// Auth API
 export const authAPI = {
   register: (data) => {
-    // If a profile image is provided, send multipart/form-data
     if (data && data.image) {
       const formData = new FormData();
       formData.append('name', data.name);
@@ -58,7 +49,6 @@ export const authAPI = {
   logout: () => api.post('/logout'),
 };
 
-// Products API
 export const productsAPI = {
   getAll: () => api.get('/products'),
   getOne: (id) => api.get(`/products/${id}`),
@@ -100,7 +90,6 @@ export const productsAPI = {
   getMyProducts: () => api.get('/seller/products'),
 };
 
-// Profile API
 export const profileAPI = {
   getProfile: () => api.get('/profile'),
   updateProfile: (data) => api.put('/profile', data),
@@ -113,29 +102,17 @@ export const profileAPI = {
       },
     });
   },
-  uploadCIN: (file) => {
-    const formData = new FormData();
-    formData.append('cin', file);
-    return api.post('/seller/cin', formData, {
-      headers: { 'Content-Type': 'multipart/form-data' },
-    });
-  },
 };
 
-// Conversations / Chat API
 export const chatAPI = {
-  // Get all conversations for logged-in user
   getConversations: () => api.get('/conversations'),
 
-  // Create (or get existing) conversation between buyer & seller for a product
   createOrGetConversation: (sellerId) =>
     api.post('/conversations', { seller_id: sellerId }),
 
-  // Get messages for a conversation
   getMessages: (conversationId) =>
     api.get(`/conversations/${conversationId}/messages`),
 
-  // Send a message in a conversation
   sendMessage: ({ conversation_id, content }) =>
     api.post('/messages', { conversation_id, content }),
 };

@@ -25,7 +25,6 @@ const Dashboard = ({ user }) => {
     }
   };
 
-  // Start or open chat with seller for a given product
   const handleChatWithSeller = async (sellerId) => {
     try {
       const response = await chatAPI.createOrGetConversation(sellerId);

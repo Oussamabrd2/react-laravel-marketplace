@@ -22,8 +22,6 @@ const SellerDashboard = ({ user }) => {
     }
   }, [user]);
 
-  // If seller is not verified, show notice and block creation/edit actions
-  const sellerNotVerified = user?.role === 'seller' && !user?.is_verified;
 
   const fetchProducts = async () => {
     try {
@@ -68,10 +66,9 @@ const SellerDashboard = ({ user }) => {
       setFormData({ title: '', description: '', category: '', price: '', image: null });
       setEditingProduct(null);
       fetchProducts();
-      // Clear success message after 3 seconds
       setTimeout(() => setSuccess(''), 3000);
     } catch (err) {
-      const errorMessage = err.response?.data?.message || 
+      const errorMessage = err.response?.data?.message ||
         (err.response?.data?.errors ? Object.values(err.response.data.errors).flat().join(', ') : "Échec de l'enregistrement du produit");
       setError(errorMessage);
     }
@@ -134,18 +131,14 @@ const SellerDashboard = ({ user }) => {
   return (
     <div className="container mt-5">
       <div className="d-flex justify-content-between align-items-center mb-4">
-          <div>
+        <div>
           <h2>Tableau de bord vendeur — Mes produits</h2>
           <p className="text-muted">Gérez vos annonces</p>
         </div>
-        <button className="btn btn-primary" onClick={() => setShowModal(true)} disabled={sellerNotVerified}>
+        <button className="btn btn-primary" onClick={() => setShowModal(true)}>
           <i className="bi bi-plus-circle"></i> Ajouter un produit
         </button>
       </div>
-
-      {sellerNotVerified && (
-        <div className="alert alert-warning">Veuillez télécharger votre CIN pour activer votre compte vendeur. Vous ne pouvez pas ajouter de produits tant que votre compte n'est pas vérifié.</div>
-      )}
 
       {error && (
         <div className="alert alert-danger alert-dismissible fade show" role="alert">
@@ -172,7 +165,6 @@ const SellerDashboard = ({ user }) => {
           <div className="col-12">
             <div className="alert alert-info text-center">
               <h5>Pas encore de produits</h5>
-              <p>Vous n'avez pas encore ajouté de produits. Cliquez sur "Ajouter un produit" pour commencer !</p>
             </div>
           </div>
         ) : (
@@ -187,7 +179,7 @@ const SellerDashboard = ({ user }) => {
                     style={{ height: '200px', objectFit: 'cover' }}
                   />
                 ) : (
-                  <div 
+                  <div
                     className="card-img-top bg-light d-flex align-items-center justify-content-center"
                     style={{ height: '200px' }}
                   >
@@ -208,14 +200,12 @@ const SellerDashboard = ({ user }) => {
                     <button
                       className="btn btn-warning me-2"
                       onClick={() => handleEdit(product)}
-                      disabled={sellerNotVerified}
                     >
                       <i className="bi bi-pencil"></i> Modifier
                     </button>
                     <button
                       className="btn btn-danger"
                       onClick={() => handleDelete(product.id)}
-                      disabled={sellerNotVerified}
                     >
                       <i className="bi bi-trash"></i> Supprimer
                     </button>
@@ -227,7 +217,6 @@ const SellerDashboard = ({ user }) => {
         )}
       </div>
 
-      {/* Modal */}
       {showModal && (
         <div className="modal show d-block" tabIndex="-1" style={{ backgroundColor: 'rgba(0,0,0,0.5)' }}>
           <div className="modal-dialog">
