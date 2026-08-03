@@ -63,7 +63,7 @@ marketplace/
 ### 1. Cloner le dépôt
 
 ```bash
-git clone https://github.com/Oussamabrd2/marketplace.git
+git clone https://github.com/Oussamabrd2/react-laravel-marketplace.git
 cd marketplace
 ```
 
