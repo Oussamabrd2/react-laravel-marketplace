@@ -1,10 +1,15 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "laravel/laravel",
+    "name": "oussamabrd2/marketplace-platform",
     "type": "project",
-    "description": "The skeleton application for the Laravel framework.",
-    "keywords": ["laravel", "framework"],
-    "license": "MIT",
+    "description": "Plateforme marketplace React et Laravel avec gestion des produits et messagerie.",
+    "keywords": [
+        "laravel",
+        "react",
+        "marketplace",
+        "sanctum",
+        "messaging"
+    ],
     "require": {
         "php": "^8.2",
         "laravel/framework": "^12.0",
