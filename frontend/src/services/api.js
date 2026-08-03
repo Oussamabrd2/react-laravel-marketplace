@@ -80,7 +80,8 @@ export const productsAPI = {
     if (data.image) {
       formData.append('image', data.image);
     }
-    return api.put(`/products/${id}`, formData, {
+    formData.append('_method', 'PUT');
+    return api.post(`/products/${id}`, formData, {
       headers: {
         'Content-Type': 'multipart/form-data',
       },
